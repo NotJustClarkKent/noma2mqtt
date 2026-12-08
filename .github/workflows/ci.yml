@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+# Never cancel a main/tag run: an interrupted publish could leave tags half-pushed.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: ${{ matrix.task }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each task is an existing npm script; legs run on separate runners in parallel.
+        task: [typecheck, lint, 'format:check', 'test:coverage', build]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run ${{ matrix.task }}
+
+  # Single aggregate status check to require in branch protection — green only if every
+  # parallel leg and the image build passed. `if: always()` so it still evaluates when a
+  # dependency fails.
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    needs: [smoke, image]
+    if: always()
+    steps:
+      - name: Verify all required jobs passed
+        run: |
+          if [ "${{ needs.smoke.result }}" != "success" ] || [ "${{ needs.image.result }}" != "success" ]; then
+            echo "smoke matrix result: ${{ needs.smoke.result }}"
+            echo "image result: ${{ needs.image.result }}"
+            exit 1
+          fi
+
+  image:
+    name: Build & Push Image
+    runs-on: ubuntu-latest
+    needs: smoke
+    permissions:
+      contents: read
+      packages: write
+    env:
+      # Same-repo PRs only: fork tokens are read-only, so pushing (and the ghcr login) would fail.
+      SHOULD_PUSH: >-
+        ${{ github.event_name == 'push' || (
+        contains(github.event.pull_request.labels.*.name, 'container-publish')
+        && github.event.pull_request.head.repo.full_name == github.repository) }}
+    steps:
+      # A PR checkout defaults to the merge commit; the image must match its head-sha tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - if: env.SHOULD_PUSH == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        env:
+          # On PRs the default sha is the synthetic merge commit; tag the PR head instead.
+          DOCKER_METADATA_PR_HEAD_SHA: true
+        with:
+          images: ghcr.io/notjustclarkkent/noma2mqtt
+          # No type=ref rules: PR/branch refs must never produce tags. The rules below
+          # yield nothing on PRs except the sha tag.
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: ${{ env.SHOULD_PUSH == 'true' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

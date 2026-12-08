@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Known-answer test vectors derived from a synthetic, non-secret LAN key"
+paths = ['''^src/protocol/crypto\.fixtures\.ts$''']

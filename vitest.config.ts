@@ -11,7 +11,6 @@ export default defineConfig({
     environment: 'node',
     clearMocks: true,
     coverage: {
-      all: true,
       exclude: ['src/**/*.test.ts', 'src/**/*.fixtures.ts', 'src/main.ts', 'tests/**/*.ts'],
       include: ['src/**/*.ts'],
       provider: 'v8',

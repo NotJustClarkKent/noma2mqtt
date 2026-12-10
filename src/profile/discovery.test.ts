@@ -1,4 +1,4 @@
-import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
+import { profile as purifierProfile } from '@/profile/devices/iq-air-purifier';
 import { buildDiscoveryConfigs } from '@/profile/discovery';
 import packageJson from '../../package.json' with { type: 'json' };
 
@@ -17,7 +17,7 @@ describe('Profile Discovery', () => {
 
     const configs = buildDiscoveryConfigs({
       device,
-      profile: purifierProdProfile,
+      profile: purifierProfile,
       ...telemetryOptions,
     });
 
@@ -72,7 +72,7 @@ describe('Profile Discovery', () => {
     const device = { dsn: 'AC000W000000000', model: 'AY008ESP1', name: 'Test Purifier' };
     const configs = buildDiscoveryConfigs({
       device,
-      profile: purifierProdProfile,
+      profile: purifierProfile,
       ...telemetryOptions,
     });
 
@@ -107,7 +107,7 @@ describe('Profile Discovery', () => {
     };
     const configs = buildDiscoveryConfigs({
       device,
-      profile: purifierProdProfile,
+      profile: purifierProfile,
       ...telemetryOptions,
     });
 
@@ -123,7 +123,7 @@ describe('Profile Discovery', () => {
     const device = { dsn: 'AC000W000000000', model: 'AY008ESP1', name: 'Test Purifier' };
     const configs = buildDiscoveryConfigs({
       device,
-      profile: purifierProdProfile,
+      profile: purifierProfile,
       telemetryEnabled: true,
       telemetryIntervalMs: 120000,
     });
@@ -141,7 +141,7 @@ describe('Profile Discovery', () => {
     const device = { dsn: 'AC000W000000000', model: 'AY008ESP1', name: 'Test Purifier' };
     const configs = buildDiscoveryConfigs({
       device,
-      profile: purifierProdProfile,
+      profile: purifierProfile,
       telemetryEnabled: false,
       telemetryIntervalMs: 120000,
     });
@@ -159,7 +159,7 @@ describe('Profile Discovery', () => {
     const device = { dsn: 'AC000W000000000', model: 'AY008ESP1', name: 'Test Purifier' };
     const configs = buildDiscoveryConfigs({
       device,
-      profile: purifierProdProfile,
+      profile: purifierProfile,
       telemetryEnabled: true,
       telemetryIntervalMs: 120000,
     });

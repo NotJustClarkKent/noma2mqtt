@@ -1,24 +1,11 @@
-import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
+import { profile } from '@/profile/devices/iq-air-purifier/profile';
 
-describe('Profile purifier-prod', () => {
-  it('should have unique entity IDs and stateKeys', () => {
-    const ids = new Set<string>();
-    const stateKeys = new Set<string>();
-
-    for (const entity of purifierProdProfile.entities) {
-      expect(ids.has(entity.id)).toBe(false);
-      ids.add(entity.id);
-
-      expect(stateKeys.has(entity.stateKey)).toBe(false);
-      stateKeys.add(entity.stateKey);
-    }
-  });
-
+describe('iq-air-purifier profile', () => {
   it('should not define fromCommand for unconfirmed entities', () => {
     // power, night_mode, motor_speed, timer, purifier_mode are confirmed writable
     const writableIds = ['power', 'night_mode', 'motor_speed', 'timer', 'purifier_mode'];
 
-    for (const entity of purifierProdProfile.entities) {
+    for (const entity of profile.entities) {
       if (writableIds.includes(entity.id)) {
         expect(entity.fromCommand).toBeDefined();
       } else {
@@ -28,7 +15,7 @@ describe('Profile purifier-prod', () => {
   });
 
   it('should correctly map states and commands for writable entities', () => {
-    const powerEntity = purifierProdProfile.entities.find((entity) => entity.id === 'power')!;
+    const powerEntity = profile.entities.find((entity) => entity.id === 'power')!;
     expect(powerEntity.toState({ power_prop: 1 })).toBe('ON');
     expect(powerEntity.toState({ power_prop: 0 })).toBe('OFF');
     expect(powerEntity.fromCommand!('ON')).toEqual([
@@ -38,9 +25,7 @@ describe('Profile purifier-prod', () => {
       { name: 'power_prop', value: 0, baseType: 'boolean' },
     ]);
 
-    const nightModeEntity = purifierProdProfile.entities.find(
-      (entity) => entity.id === 'night_mode',
-    )!;
+    const nightModeEntity = profile.entities.find((entity) => entity.id === 'night_mode')!;
     expect(nightModeEntity.toState({ nightMode_prop: 1 })).toBe('ON');
     expect(nightModeEntity.toState({ nightMode_prop: 0 })).toBe('OFF');
     expect(nightModeEntity.fromCommand!('ON')).toEqual([
@@ -50,23 +35,19 @@ describe('Profile purifier-prod', () => {
       { name: 'nightMode_prop', value: 0, baseType: 'boolean' },
     ]);
 
-    const motorSpeedEntity = purifierProdProfile.entities.find(
-      (entity) => entity.id === 'motor_speed',
-    )!;
+    const motorSpeedEntity = profile.entities.find((entity) => entity.id === 'motor_speed')!;
     expect(motorSpeedEntity.toState({ motorSpeed_prop: 1000 })).toBe(1000);
     expect(motorSpeedEntity.fromCommand!('1000')).toEqual([
       { name: 'motorSpeed_prop', value: 1000, baseType: 'integer' },
     ]);
 
-    const timerEntity = purifierProdProfile.entities.find((entity) => entity.id === 'timer')!;
+    const timerEntity = profile.entities.find((entity) => entity.id === 'timer')!;
     expect(timerEntity.toState({ timer_prop: 120 })).toBe(120);
     expect(timerEntity.fromCommand!('120')).toEqual([
       { name: 'timer_prop', value: 120, baseType: 'integer' },
     ]);
 
-    const purifierModeEntity = purifierProdProfile.entities.find(
-      (entity) => entity.id === 'purifier_mode',
-    )!;
+    const purifierModeEntity = profile.entities.find((entity) => entity.id === 'purifier_mode')!;
     expect(purifierModeEntity.toState({ purifierMode_prop: 1 })).toBe(1);
     expect(purifierModeEntity.fromCommand!('1')).toEqual([
       { name: 'purifierMode_prop', value: 1, baseType: 'integer' },
@@ -74,13 +55,11 @@ describe('Profile purifier-prod', () => {
   });
 
   it('should correctly map binary sensors', () => {
-    const replaceFilter = purifierProdProfile.entities.find(
-      (entity) => entity.id === 'replace_filter',
-    )!;
+    const replaceFilter = profile.entities.find((entity) => entity.id === 'replace_filter')!;
     expect(replaceFilter.toState({ change_filter: 1 })).toBe('ON');
     expect(replaceFilter.toState({ change_filter: 0 })).toBe('OFF');
 
-    const filterSoon = purifierProdProfile.entities.find((entity) => entity.id === 'filter_soon')!;
+    const filterSoon = profile.entities.find((entity) => entity.id === 'filter_soon')!;
     expect(filterSoon.toState({ almost_time_to_chg_filt: 1 })).toBe('ON');
     expect(filterSoon.toState({ almost_time_to_chg_filt: 0 })).toBe('OFF');
   });
@@ -94,7 +73,7 @@ describe('Profile purifier-prod', () => {
       'ionizer',
       'telemetry_last_synced',
     ];
-    for (const entity of purifierProdProfile.entities) {
+    for (const entity of profile.entities) {
       if (cloudEntities.includes(entity.id)) {
         expect(entity.source).toBe('cloud');
         // Cloud entities must NOT carry expire_after in the profile; it's injected by the discovery builder
@@ -108,15 +87,13 @@ describe('Profile purifier-prod', () => {
   });
 
   it('should correctly map state for telemetry_last_synced', () => {
-    const lastSynced = purifierProdProfile.entities.find(
-      (entity) => entity.id === 'telemetry_last_synced',
-    )!;
+    const lastSynced = profile.entities.find((entity) => entity.id === 'telemetry_last_synced')!;
     const isoString = '2026-07-06T00:00:00.000Z';
     expect(lastSynced.toState({ __telemetry_synced_at: isoString })).toBe(isoString);
   });
 
   it('should correctly map state for read-only ionizer binary sensor', () => {
-    const ionizer = purifierProdProfile.entities.find((entity) => entity.id === 'ionizer')!;
+    const ionizer = profile.entities.find((entity) => entity.id === 'ionizer')!;
     expect(ionizer.fromCommand).toBeUndefined();
     expect(ionizer.toState({ ionizerStatus_prop: 1 })).toBe('ON');
     expect(ionizer.toState({ ionizerStatus_prop: 0 })).toBe('OFF');

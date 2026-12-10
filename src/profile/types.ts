@@ -1,13 +1,7 @@
 import type { AylaBaseType } from '@/lib/constants';
 
 export type HaComponent =
-  | 'sensor'
-  | 'binary_sensor'
-  | 'switch'
-  | 'fan'
-  | 'select'
-  | 'number'
-  | 'light';
+  'sensor' | 'binary_sensor' | 'switch' | 'fan' | 'select' | 'number' | 'light';
 
 export type HaStateValue = string | number | boolean | undefined;
 

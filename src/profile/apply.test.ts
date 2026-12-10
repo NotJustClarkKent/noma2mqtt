@@ -1,5 +1,5 @@
 import { mapDatapointToState, mapCommandToWrite } from '@/profile/apply';
-import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
+import { purifierProdProfile } from '@/profile/devices/iq-air-purifier/profile';
 
 describe('Profile Apply', () => {
   describe('mapDatapointToState', () => {

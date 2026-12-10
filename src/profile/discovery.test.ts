@@ -1,4 +1,4 @@
-import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
+import { purifierProdProfile } from '@/profile/devices/iq-air-purifier/profile';
 import { buildDiscoveryConfigs } from '@/profile/discovery';
 import packageJson from '../../package.json' with { type: 'json' };
 

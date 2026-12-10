@@ -1,5 +1,5 @@
 import { profile as ceilingFan } from '@/profile/devices/ceiling-fan';
-import { profile as purifierProd } from '@/profile/devices/purifier-prod';
+import { profile as purifierProd } from '@/profile/devices/iq-air-purifier';
 
 import type { DeviceProfile } from '@/profile/types';
 

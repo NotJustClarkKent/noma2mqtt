@@ -1,4 +1,4 @@
-import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
+import { purifierProdProfile } from '@/profile/devices/iq-air-purifier/profile';
 
 describe('Profile purifier-prod', () => {
   it('should have unique entity IDs and stateKeys', () => {

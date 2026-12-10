@@ -1,5 +1,5 @@
-import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/ceiling-fan';
-import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
+import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/profile';
+import { purifierProdProfile } from '@/profile/devices/iq-air-purifier/profile';
 import { findProfile } from '@/profile/registry';
 
 describe('Profile Registry', () => {

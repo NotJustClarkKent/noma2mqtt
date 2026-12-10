@@ -1,4 +1,4 @@
-import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/ceiling-fan';
+import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/profile';
 
 describe('Profile ceiling-fan', () => {
   it('should have unique entity IDs and stateKeys', () => {

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 import { buildDiscoveryConfigs } from '@/profile/discovery';
 import packageJson from '../../package.json' with { type: 'json' };

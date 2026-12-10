@@ -1,4 +1,3 @@
-import { describe, it, expect } from 'vitest';
 import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/ceiling-fan';
 
 describe('Profile ceiling-fan', () => {

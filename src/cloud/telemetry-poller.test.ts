@@ -1,5 +1,4 @@
 import pino from 'pino';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fetchDeviceProperties } from '@/cloud/property-snapshot';
 import { createTelemetryPoller } from './telemetry-poller';
 

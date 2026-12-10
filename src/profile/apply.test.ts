@@ -1,4 +1,3 @@
-import { describe, it, expect } from 'vitest';
 import { mapDatapointToState, mapCommandToWrite } from '@/profile/apply';
 import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 

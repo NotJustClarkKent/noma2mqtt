@@ -1,5 +1,4 @@
 import pino from 'pino';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createCoordinator } from '@/coordinator/coordinator';
 import { MQTT_PAYLOAD_OFFLINE, MQTT_PAYLOAD_ONLINE } from '@/lib/constants';
 

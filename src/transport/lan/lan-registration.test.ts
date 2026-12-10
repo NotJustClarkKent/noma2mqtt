@@ -1,6 +1,5 @@
 import { EventEmitter } from 'node:events';
 import http from 'node:http';
-import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { registerController, sendKeepAlive } from './lan-registration';
 
 interface MockResponse extends EventEmitter {

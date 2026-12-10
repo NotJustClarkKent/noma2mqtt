@@ -1,5 +1,4 @@
 import pino from 'pino';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { LAN_KEEP_ALIVE_DIVISOR } from '@/lib/constants';
 import { registerController, sendKeepAlive } from './lan-registration';
 import { createLanTransport } from './lan-transport';

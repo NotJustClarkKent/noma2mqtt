@@ -1,7 +1,6 @@
 /**
  * Tests for DeviceLanState.
  */
-import { describe, it, expect } from 'vitest';
 import {
   LAN_STATE_REGISTERING,
   LAN_STATE_AWAITING_HANDSHAKE,

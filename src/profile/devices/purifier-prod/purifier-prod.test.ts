@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 
 describe('Profile purifier-prod', () => {

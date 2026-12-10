@@ -1,4 +1,3 @@
-import { describe, it, expect, vi } from 'vitest';
 import { fetchDeviceProperties } from './property-snapshot';
 
 import type { CloudClient } from './cloud-client';

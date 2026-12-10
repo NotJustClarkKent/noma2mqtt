@@ -1,4 +1,3 @@
-import { describe, it, expect, vi } from 'vitest';
 import { listDevices, onlineDevices } from './device-discovery';
 
 import type { CloudClient } from './cloud-client';

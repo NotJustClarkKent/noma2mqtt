@@ -1,4 +1,3 @@
-import { describe, it, expect } from 'vitest';
 import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/ceiling-fan';
 import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 import { findProfile } from '@/profile/registry';

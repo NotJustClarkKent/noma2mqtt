@@ -95,32 +95,6 @@ export const MQTT_COMMAND_SUFFIX = '/set';
 /** Default MQTT Quality of Service. */
 export const MQTT_QOS_DEFAULT = 1;
 
-/** Verified safe ranges for device controls */
-export const PROFILE_MOTOR_SPEED_MIN = 400;
-export const PROFILE_MOTOR_SPEED_MAX = 1800;
-export const PROFILE_MOTOR_SPEED_STEP = 50;
-
-export const PROFILE_TIMER_MIN = 0;
-export const PROFILE_TIMER_MAX = 480;
-export const PROFILE_TIMER_STEP = 5;
-
-export const PROFILE_PURIFIER_MODE_MIN = 0;
-export const PROFILE_PURIFIER_MODE_MAX = 3;
-export const PROFILE_PURIFIER_MODE_STEP = 1;
-
-export const PROFILE_CEILING_FAN_SPEED_MIN = 1;
-export const PROFILE_CEILING_FAN_SPEED_MAX = 6;
-export const PROFILE_CEILING_FAN_SPEED_STEP = 1;
-
-export const PROFILE_CEILING_FAN_LIGHT_RATING_MIN = 0;
-export const PROFILE_CEILING_FAN_LIGHT_RATING_MAX = 100;
-export const PROFILE_CEILING_FAN_LIGHT_RATING_STEP = 1;
-
-export const PROFILE_CEILING_FAN_COLOR_INDEX_MIN = 1;
-/** Provisional ceiling fan color index maximum. The exact palette size is unconfirmed. */
-export const PROFILE_CEILING_FAN_COLOR_INDEX_MAX = 5;
-export const PROFILE_CEILING_FAN_COLOR_INDEX_STEP = 1;
-
 /** Cloud Telemetry limits and sync property */
 export const CLOUD_TELEMETRY_MIN_INTERVAL_MINUTES = 5;
 export const CLOUD_TELEMETRY_DEFAULT_INTERVAL_MINUTES = 60;

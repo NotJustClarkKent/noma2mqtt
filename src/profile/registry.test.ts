@@ -1,6 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { ceilingFanProfile } from '@/profile/ceiling-fan';
-import { purifierProdProfile } from '@/profile/purifier-prod';
+import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/ceiling-fan';
+import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 import { findProfile } from '@/profile/registry';
 
 describe('Profile Registry', () => {

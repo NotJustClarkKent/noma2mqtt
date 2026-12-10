@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 import { buildDiscoveryConfigs } from '@/profile/discovery';
-import { purifierProdProfile } from '@/profile/purifier-prod';
 import packageJson from '../../package.json' with { type: 'json' };
 
 describe('Profile Discovery', () => {

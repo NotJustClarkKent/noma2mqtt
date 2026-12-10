@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { TRANSPORT_SOURCE_LAN, TRANSPORT_SOURCE_CLOUD } from '@/lib/constants';
 import { DeviceLanState } from './lan/device-lan-state';
 import { TransportSelector } from './transport-selector';

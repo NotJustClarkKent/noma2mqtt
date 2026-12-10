@@ -1,5 +1,4 @@
-import { describe, it, expect } from 'vitest';
-import { ceilingFanProfile } from '@/profile/ceiling-fan';
+import { ceilingFanProfile } from '@/profile/devices/ceiling-fan/ceiling-fan';
 
 describe('Profile ceiling-fan', () => {
   it('should have unique entity IDs and stateKeys', () => {

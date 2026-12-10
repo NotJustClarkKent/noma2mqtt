@@ -1,5 +1,4 @@
 import pino from 'pino';
-import { describe, it, expect, vi } from 'vitest';
 import { createMqttClient } from '@/mqtt/mqtt-client';
 
 import type { connect as mqttConnect } from 'mqtt';

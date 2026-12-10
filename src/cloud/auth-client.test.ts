@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { refreshToken, signIn, signOut } from './auth-client';
 import { CloudAuthError } from './errors';
 

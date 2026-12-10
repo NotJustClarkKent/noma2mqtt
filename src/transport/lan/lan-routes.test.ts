@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import {
   LAN_COMMANDS_STATUS_DONE,
   LAN_COMMANDS_STATUS_NOT_READY,

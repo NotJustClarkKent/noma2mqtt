@@ -1,5 +1,4 @@
 import pino from 'pino';
-import { describe, expect, it, vi } from 'vitest';
 import { LAN_PROTO, LAN_VER } from '@/lib/constants';
 import { createSessionCipher, deriveSessionKeys } from '@/protocol/crypto';
 import { createLanSession, LanHandshakeError } from './lan-session';

@@ -1,5 +1,4 @@
 import pino from 'pino';
-import { describe, expect, it, vi } from 'vitest';
 import { createCloudClient } from './cloud-client';
 import { CloudAuthError, CloudRequestError } from './errors';
 

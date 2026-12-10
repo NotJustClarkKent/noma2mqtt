@@ -1,16 +1,18 @@
-import {
-  PROFILE_CEILING_FAN_SPEED_MIN,
-  PROFILE_CEILING_FAN_SPEED_MAX,
-  PROFILE_CEILING_FAN_SPEED_STEP,
-  PROFILE_CEILING_FAN_LIGHT_RATING_MIN,
-  PROFILE_CEILING_FAN_LIGHT_RATING_MAX,
-  PROFILE_CEILING_FAN_LIGHT_RATING_STEP,
-  PROFILE_CEILING_FAN_COLOR_INDEX_MIN,
-  PROFILE_CEILING_FAN_COLOR_INDEX_MAX,
-  PROFILE_CEILING_FAN_COLOR_INDEX_STEP,
-} from '@/lib/constants';
-
 import type { DeviceProfile } from '@/profile/types';
+
+/** Verified safe ranges for device controls. */
+const FAN_SPEED_MIN = 1;
+const FAN_SPEED_MAX = 6;
+const FAN_SPEED_STEP = 1;
+
+const LIGHT_RATING_MIN = 0;
+const LIGHT_RATING_MAX = 100;
+const LIGHT_RATING_STEP = 1;
+
+const COLOR_INDEX_MIN = 1;
+/** Provisional ceiling fan color index maximum. The exact palette size is unconfirmed. */
+const COLOR_INDEX_MAX = 5;
+const COLOR_INDEX_STEP = 1;
 
 /**
  * Profile for the NOMA Ceiling Fan (AY028ESP1).
@@ -44,9 +46,9 @@ export const ceilingFanProfile: DeviceProfile = {
       ],
       discovery: {
         icon: 'mdi:fan',
-        min: PROFILE_CEILING_FAN_SPEED_MIN,
-        max: PROFILE_CEILING_FAN_SPEED_MAX,
-        step: PROFILE_CEILING_FAN_SPEED_STEP,
+        min: FAN_SPEED_MIN,
+        max: FAN_SPEED_MAX,
+        step: FAN_SPEED_STEP,
         mode: 'slider',
       },
     },
@@ -88,9 +90,9 @@ export const ceilingFanProfile: DeviceProfile = {
       discovery: {
         unit_of_measurement: '%',
         icon: 'mdi:brightness-6',
-        min: PROFILE_CEILING_FAN_LIGHT_RATING_MIN,
-        max: PROFILE_CEILING_FAN_LIGHT_RATING_MAX,
-        step: PROFILE_CEILING_FAN_LIGHT_RATING_STEP,
+        min: LIGHT_RATING_MIN,
+        max: LIGHT_RATING_MAX,
+        step: LIGHT_RATING_STEP,
         mode: 'slider',
       },
     },
@@ -106,9 +108,9 @@ export const ceilingFanProfile: DeviceProfile = {
       ],
       discovery: {
         icon: 'mdi:palette',
-        min: PROFILE_CEILING_FAN_COLOR_INDEX_MIN,
-        max: PROFILE_CEILING_FAN_COLOR_INDEX_MAX,
-        step: PROFILE_CEILING_FAN_COLOR_INDEX_STEP,
+        min: COLOR_INDEX_MIN,
+        max: COLOR_INDEX_MAX,
+        step: COLOR_INDEX_STEP,
         mode: 'slider',
       },
     },

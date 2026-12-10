@@ -1,5 +1,4 @@
 import pino from 'pino';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
 import {
   LAN_CONSECUTIVE_FAILURES_THRESHOLD,
   LAN_STATE_ACTIVE,

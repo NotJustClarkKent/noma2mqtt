@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { buildApp } from '@/http/server';
 import { createLogger } from '@/lib/logger';
 

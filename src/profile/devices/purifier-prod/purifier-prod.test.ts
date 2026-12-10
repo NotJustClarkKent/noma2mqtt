@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { purifierProdProfile } from '@/profile/purifier-prod';
+import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 
 describe('Profile purifier-prod', () => {
   it('should have unique entity IDs and stateKeys', () => {

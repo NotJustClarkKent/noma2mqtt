@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mapDatapointToState, mapCommandToWrite } from '@/profile/apply';
-import { purifierProdProfile } from '@/profile/purifier-prod';
+import { purifierProdProfile } from '@/profile/devices/purifier-prod/purifier-prod';
 
 describe('Profile Apply', () => {
   describe('mapDatapointToState', () => {

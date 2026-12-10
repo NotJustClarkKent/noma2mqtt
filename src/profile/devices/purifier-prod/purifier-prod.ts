@@ -1,17 +1,19 @@
-import {
-  PROFILE_MOTOR_SPEED_MIN,
-  PROFILE_MOTOR_SPEED_MAX,
-  PROFILE_MOTOR_SPEED_STEP,
-  PROFILE_TIMER_MIN,
-  PROFILE_TIMER_MAX,
-  PROFILE_TIMER_STEP,
-  PROFILE_PURIFIER_MODE_MIN,
-  PROFILE_PURIFIER_MODE_MAX,
-  PROFILE_PURIFIER_MODE_STEP,
-  CLOUD_TELEMETRY_SYNCED_AT_PROP,
-} from '@/lib/constants';
+import { CLOUD_TELEMETRY_SYNCED_AT_PROP } from '@/lib/constants';
 
 import type { DeviceProfile } from '@/profile/types';
+
+/** Verified safe ranges for device controls. */
+const MOTOR_SPEED_MIN = 400;
+const MOTOR_SPEED_MAX = 1800;
+const MOTOR_SPEED_STEP = 50;
+
+const TIMER_MIN = 0;
+const TIMER_MAX = 480;
+const TIMER_STEP = 5;
+
+const PURIFIER_MODE_MIN = 0;
+const PURIFIER_MODE_MAX = 3;
+const PURIFIER_MODE_STEP = 1;
 
 const FILTER_MAX_LIFE = 2160;
 
@@ -60,9 +62,9 @@ export const purifierProdProfile: DeviceProfile = {
       discovery: {
         unit_of_measurement: 'RPM',
         icon: 'mdi:fan',
-        min: PROFILE_MOTOR_SPEED_MIN,
-        max: PROFILE_MOTOR_SPEED_MAX,
-        step: PROFILE_MOTOR_SPEED_STEP,
+        min: MOTOR_SPEED_MIN,
+        max: MOTOR_SPEED_MAX,
+        step: MOTOR_SPEED_STEP,
         mode: 'box',
       },
     },
@@ -79,9 +81,9 @@ export const purifierProdProfile: DeviceProfile = {
       discovery: {
         unit_of_measurement: 'min',
         icon: 'mdi:timer',
-        min: PROFILE_TIMER_MIN,
-        max: PROFILE_TIMER_MAX,
-        step: PROFILE_TIMER_STEP,
+        min: TIMER_MIN,
+        max: TIMER_MAX,
+        step: TIMER_STEP,
         mode: 'box',
       },
     },
@@ -96,9 +98,9 @@ export const purifierProdProfile: DeviceProfile = {
         { name: 'purifierMode_prop', value: parseInt(payload, 10), baseType: 'integer' },
       ],
       discovery: {
-        min: PROFILE_PURIFIER_MODE_MIN,
-        max: PROFILE_PURIFIER_MODE_MAX,
-        step: PROFILE_PURIFIER_MODE_STEP,
+        min: PURIFIER_MODE_MIN,
+        max: PURIFIER_MODE_MAX,
+        step: PURIFIER_MODE_STEP,
         mode: 'box',
       },
     },

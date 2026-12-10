@@ -39,10 +39,18 @@ export interface EntityDefinition {
   discovery?: HaDiscoveryFields;
 }
 
-/** A device definition keyed on oem_model/model. New product = new profile. */
-export interface DeviceProfile {
+/** One oem_model/model pair as reported by the Ayla cloud. */
+export interface DeviceIdentity {
   oemModel: string;
   model: string;
+}
+
+/** A product's entity map, matched to devices through its identities. New product = new profile. */
+export interface DeviceProfile {
+  /** Matches the device folder name under `src/profile/devices/`. */
+  product: string;
   manufacturer: string;
+  /** Every oem_model/model pair confirmed on hardware to use this property set. */
+  identities: readonly [DeviceIdentity, ...DeviceIdentity[]];
   entities: EntityDefinition[];
 }

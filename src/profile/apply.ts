@@ -37,7 +37,7 @@ export function mapCommandToWrite(
 ): DatapointWrite[] {
   const entity = profile.entities.find((ent) => ent.id === entityId);
   if (!entity) {
-    throw new Error(`Entity ${entityId} not found in profile ${profile.oemModel}`);
+    throw new Error(`Entity ${entityId} not found in profile ${profile.product}`);
   }
   if (!entity.fromCommand) {
     throw new Error(`Entity ${entityId} is read-only`);

@@ -31,8 +31,8 @@ describe('Coordinator', () => {
   });
 
   const dummyProfile: DeviceProfile = {
-    model: 'model',
-    oemModel: 'oem',
+    product: 'dummy-product',
+    identities: [{ oemModel: 'oem', model: 'model' }],
     manufacturer: 'NOMA',
     entities: [
       {
@@ -821,8 +821,8 @@ describe('Coordinator', () => {
 
     // Make findProfile return a mock profile that throws a string on fromCommand
     const throwingProfile: DeviceProfile = {
-      model: 'model',
-      oemModel: 'oem',
+      product: 'throwing-product',
+      identities: [{ oemModel: 'oem', model: 'model' }],
       manufacturer: 'NOMA',
       entities: [
         {

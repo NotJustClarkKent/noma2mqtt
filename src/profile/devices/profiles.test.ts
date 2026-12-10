@@ -9,13 +9,21 @@ const deviceFolderNames = readdirSync(import.meta.dirname, { withFileTypes: true
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
 
-const profileCases = deviceProfiles.map((profile) => [profile.oemModel, profile] as const);
+const requiredDeviceFiles = [
+  'identities.ts',
+  'profile.ts',
+  'profile.test.ts',
+  'README.md',
+  'index.ts',
+];
+
+const profileCases = deviceProfiles.map((profile) => [profile.product, profile] as const);
 
 /** Builds a fake device whose model matches the profile under test. */
 function buildSyntheticDevice(profile: DeviceProfile) {
   return {
     dsn: 'AC000CLARKKENT01',
-    model: profile.model,
+    model: profile.identities[0].model,
     name: 'Clark Kent Test Device',
   };
 }
@@ -37,11 +45,30 @@ describe('Device profile registration', () => {
     expect(deviceProfiles).toHaveLength(deviceFolderNames.length);
   });
 
-  it('should not register two profiles with the same oemModel and model', () => {
-    const identities = deviceProfiles.map((profile) => `${profile.oemModel}/${profile.model}`);
+  it('should not register the same oemModel and model pair twice across profiles', () => {
+    const pairs = deviceProfiles.flatMap((profile) =>
+      profile.identities.map((identity) => `${identity.oemModel}/${identity.model}`),
+    );
 
-    expect(new Set(identities).size).toBe(identities.length);
+    expect(new Set(pairs).size).toBe(pairs.length);
   });
+
+  it.each(deviceFolderNames)('should contain the required files in the %s folder', (folderName) => {
+    const folderFiles = readdirSync(join(import.meta.dirname, folderName));
+
+    expect(requiredDeviceFiles.filter((file) => !folderFiles.includes(file))).toEqual([]);
+  });
+
+  it.each(deviceFolderNames)(
+    'should name the product of the %s folder after the folder',
+    async (folderName) => {
+      const deviceModule = (await import(join(import.meta.dirname, folderName, 'index.ts'))) as {
+        profile: DeviceProfile;
+      };
+
+      expect(deviceModule.profile.product).toBe(folderName);
+    },
+  );
 });
 
 describe('Device profile contract', () => {

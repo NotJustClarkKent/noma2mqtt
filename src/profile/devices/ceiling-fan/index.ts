@@ -1,1 +1,1 @@
-export { ceilingFanProfile as profile } from '@/profile/devices/ceiling-fan/profile';
+export { profile } from '@/profile/devices/ceiling-fan/profile';

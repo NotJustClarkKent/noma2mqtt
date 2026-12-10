@@ -1,5 +1,5 @@
 import { profile as ceilingFan } from '@/profile/devices/ceiling-fan';
-import { profile as purifierProd } from '@/profile/devices/iq-air-purifier';
+import { profile as iqAirPurifier } from '@/profile/devices/iq-air-purifier';
 
 import type { DeviceProfile } from '@/profile/types';
 
@@ -10,6 +10,6 @@ import type { DeviceProfile } from '@/profile/types';
  * @example
  * import { profile as newDevice } from '@/profile/devices/new-device';
  *
- * export const deviceProfiles: readonly DeviceProfile[] = [purifierProd, ceilingFan, newDevice];
+ * export const deviceProfiles: readonly DeviceProfile[] = [iqAirPurifier, ceilingFan, newDevice];
  */
-export const deviceProfiles: readonly DeviceProfile[] = [purifierProd, ceilingFan];
+export const deviceProfiles: readonly DeviceProfile[] = [iqAirPurifier, ceilingFan];

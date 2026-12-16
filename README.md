@@ -151,6 +151,22 @@ npm run smoke    # lint, format check, typecheck, tests
 npm run build    # bundle to dist/
 ```
 
+### Device capture
+
+`npm run capture -- <command>` is a development-only script (it is not part of the built image) that records what the Ayla cloud reports for one of your own devices, so a profile can be written from observed facts. It is read-only: it never writes to the device. It needs the four `AYLA_*` settings in `.env`; nothing else.
+
+| Command                                | What it does                                                                                                                                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `doctor`                               | Shows the Node version and which `AYLA_*` settings are set (never their values), tests sign-in.                                                                                                    |
+| `devices`                              | Lists the account's devices by number (ordered by DSN), with their names, model identifiers and whether each is supported. Device names are printed here and nowhere else.                         |
+| `start --device <n> [--replace]`       | Saves a baseline for device `n` and lists existing profiles that fit it.                                                                                                                           |
+| `diff --label "<action>" [--wait <s>]` | After you change something in the NOMA iQ app, records which properties changed.                                                                                                                   |
+| `diff --idle [--wait <s>]`             | Watches with no action taken and remembers which properties move on their own, so later `diff` runs are not ended early by them.                                                                   |
+| `report`                               | Prints the shareable capture: model identifiers, property metadata and labelled observations.                                                                                                      |
+| `scan`                                 | Checks every commit on the branch, staged and unstaged changes, untracked files, file paths and the rendered report for your account's own identifiers and settings. Never prints a matched value. |
+
+Captures are saved in `.captures/` (git-ignored) with string values reduced to a length and a salted hash. Output shows numbers and booleans, and strings only as type and length.
+
 ## License
 
 MIT. See [`LICENSE.md`](LICENSE.md).

@@ -28,6 +28,7 @@
   },
   "scripts": {
     "dev": "tsx watch src/main.ts",
+    "capture": "tsx src/capture/cli.ts",
     "smoke": "npm run lint && npm run format:check && npm run typecheck && npm run test",
     "test": "vitest run",
     "test:watch": "vitest",

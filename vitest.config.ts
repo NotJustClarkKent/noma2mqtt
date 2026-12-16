@@ -11,7 +11,13 @@ export default defineConfig({
     environment: 'node',
     clearMocks: true,
     coverage: {
-      exclude: ['src/**/*.test.ts', 'src/**/*.fixtures.ts', 'src/main.ts', 'tests/**/*.ts'],
+      exclude: [
+        'src/**/*.test.ts',
+        'src/**/*.fixtures.ts',
+        'src/main.ts',
+        'src/capture/cli.ts',
+        'tests/**/*.ts',
+      ],
       include: ['src/**/*.ts'],
       provider: 'v8',
       reporter: ['text', 'html'],
